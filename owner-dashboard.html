@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DripHaven Dashboard</title>
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+
+  <!-- Leaflet CSS for map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">DripHaven</div>
+
+      <!-- Hamburger-->
+      <button id="hamburger" class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav">
+      <a href="" data-requires-auth data-href="owner-dashboard.html" id="navDashboard">Dashboard</a>
+      <a href="book-a-wash.html">Book a Wash</a>
+      <a href="tracking.html">Tracking</a>
+      <a href="" data-requires-auth data-href="car-owner-profile.html" id="navProfile">Profile</a>
+    </nav>
+
+      <div class="auth-buttons">
+        <button id="logoutBtn" class="btn primary">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container dashboard-grid">
+    <!-- Top bar with role label + avatar + welcome + logout -->
+    <div class="owner-bar">
+      <div class="role-label" id="roleLabel">Dashboard: Car Owner</div>
+      <div class="owner-right" style="gap:12px;display:flex;align-items:center">
+       
+        <img id="avatar" data-avatar="header"
+     src="assets/images/user-sign-icon-front-side.jpg"
+     alt="User Avatar" class="avatar-small" title="Click to change photo"
+     style="cursor:pointer" />
+
+        <input id="avatarFile" type="file" accept="image/*" hidden />
+        <div class="welcome">Welcome, <strong id="welcome"></strong></div>
+        
+      </div>
+    </div>
+
+    <!-- Notifications -->
+    <section id="notifications" class="card notifications">
+  <div class="card-head">
+    <h3>Notifications</h3>
+    <a class="see-all" href="#">See All</a>
+  </div>
+
+  <div class="notif-day">Today</div>
+  <div id="notif-list" class="notif-list"><!-- JS renders noti here --></div>
+</section>
+
+
+    <section id="reviewSection" class="card review-card">
+  <h3>Leave a Review</h3>
+
+  <div class="review-meta">
+    <label id="bookingChooser" style="display:none;">
+      <span style="display:block;margin-bottom:6px;">Choose a completed booking</span>
+      <select id="reviewBookingSelect" class="input"></select>
+    </label>
+    <div id="reviewHint" style="font-size:0.9rem;opacity:.8;margin-top:.25rem;"></div>
+  </div>
+
+  <div class="stars" aria-label="Star rating" style="font-size:1.25rem;margin:10px 0;">
+    <span data-value="1">☆</span>
+    <span data-value="2">☆</span>
+    <span data-value="3">☆</span>
+    <span data-value="4">☆</span>
+    <span data-value="5">☆</span>
+  </div>
+
+  <textarea id="reviewText" rows="4" class="input" placeholder="Write a short comment (optional)"></textarea>
+
+  <div style="margin-top:10px;display:flex;gap:.5rem;">
+    <button type="button" class="btn btn-primary review-submit">Submit Review</button>
+    <button type="button" class="btn btn-outline" id="refreshEligible">Refresh</button>
+  </div>
+
+  <hr style="margin:16px 0;border:none;border-top:1px solid #e5e7eb;">
+  <div>
+    <h4 style="margin:0 0 8px;">My Reviews</h4>
+    <div id="myReviewsList" class="reviews-list" style="display:grid;gap:8px;"></div>
+  </div>
+</section>
+
+
+    <!-- Book a Wash -->
+    <section id="book-wash" class="card book-wash">
+      <h3 style="color:#02a4f5;">Book a Wash</h3>
+      <form id="book-form" class="book-wash">
+        <label>
+          <select name="service" required>
+            <option value="">Select Service</option>
+            <option value="basic">Basic Wash</option>
+            <option value="premium">Premium</option>
+          </select>
+        </label>
+        <label>
+          <select name="vehicle" required>
+            <option value="">Select Vehicle</option>
+            <option value="sedan">Sedan</option>
+            <option value="suv">SUV</option>
+          </select>
+        </label>
+        <label>
+          <select name="time" required>
+            <option value="">Select Time</option>
+            <option>Morning</option>
+            <option>Afternoon</option>
+            <option>Evening</option>
+          </select>
+        </label>
+        <label>
+          <select name="payment" required>
+            <option value="">Choose Payment</option>
+            <option>Card</option>
+            <option>Cash</option>
+          </select>
+        </label>
+        <label>
+          <span class="instruction">Add Short Instruction Message</span>
+          <textarea name="instruction"></textarea>
+        </label>
+        <button type="submit" class="btn confirm-btn">Confirm Booking</button>
+      </form>
+    </section>
+
+    <!-- Bookings -->
+    <aside id="bookings" class="bookings-card">
+  <div class="bookings-header-row">
+    <h3 class="bookings-title">Bookings</h3>
+    <a class="bookings-viewall" href="#">View All</a>
+  </div>
+
+  <div id="bookings-list" class="bookings-list"></div>
+</aside>
+<!-- Add Car (Owner) -->
+<aside id="add-car" class="card add-car-card" style="margin-top:12px;">
+  <h3 style="color:#02a4f5;">Add a Vehicle</h3>
+
+  <form id="add-car-form" class="add-car-form" autocomplete="off" style="display:grid;gap:8px;max-width:520px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <input name="make" placeholder="Make (e.g., Toyota)" class="input" required />
+      <input name="model" placeholder="Model (e.g., Corolla)" class="input" required />
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+     
+      <input name="plateNumber" placeholder="Plate number (e.g., ABC-123XY)" class="input" />
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <input name="color" placeholder="Color (optional)" class="input" />
+      
+    </div>
+
+    <div style="display:flex;gap:.5rem;align-items:center;">
+      <button type="submit" class="btn btn-primary">Add Vehicle</button>
+      <button type="button" id="addCarReset" class="btn btn-outline">Reset</button>
+      <div id="addCarStatus" style="margin-left:8px;font-size:.9rem;opacity:.85;"></div>
+    </div>
+  </form>
+</aside>
+
+
+    <!-- Track Washer -->
+    <section id="track-washer" class="card track-washer">
+      <h3 style="color:#02a4f5;">Track Washer</h3>
+      <div class="washer-info">
+        <img src="assets/images/user-sign-icon-front-side.jpg" alt="Washer" class="avatar">
+        <div>
+          <div class="washer-name">David</div>
+          <div class="eta">Arriving in 5mins</div>
+        </div>
+      </div>
+      <div id="map" class="map"></div>
+      <div class="track-actions">
+        <button class="btn btn-primary">Call</button>
+        <button class="btn btn-primary">Message</button>
+      </div>
+    </section>
+  </main>
+
+ <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>DripHaven</h4>
+        <div class="footer-socials">
+          <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-linkedin-in"></i>
+        </a>
+        <a href="https://www.twitter.com" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-x-twitter"></i>
+        </a>
+        </div>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <p><a href="#">About</a></p>
+        <p><a href="book-a-wash.html">Services</a></p>
+        <p><a href="index.html">Testimonials</a></p>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <p><a href="faq.html">FAQs</a></p>
+        <p><a href="#">Contact Us</a></p>
+        <p><a href="faq.html">Help Center</a></p>
+      </div>
+      <div>
+        <h4>Privacy</h4>
+        <p><a href="privacy.html">Privacy Policy</a></p>
+        <p><a href="privacy.html">Terms of Service</a></p>
+      </div>
+      <div>
+        <div class="footer-Contact">
+          <i class="fa-regular fa-envelope contact-mail"></i>
+          <p>driphaven@mail.io</p>
+        </div>
+        <p>+2341234567890</p>
+      </div>
+    </div>
+  </footer>
+
+
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+
+  <script type="module"  src="js/global.js"></script>
+  <script type="module" src="js/config.js"></script>
+  <script type="module" src="js/dash.js"></script>
+</body>
+</html>
+

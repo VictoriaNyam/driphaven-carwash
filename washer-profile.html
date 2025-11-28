@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>My Profile • DripHaven</title>
+
+  <!-- Global styles & page styles -->
+  
+  <link rel="stylesheet" href="css/washer-profile.css" />
+  <link rel="stylesheet" href="css/global.css" />
+
+  <!-- Font Awesome (for footer/header icons ) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">DripHaven</div>
+
+      <!-- Hamburger -->
+      <button id="hamburger" class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav">
+      <a href="washer-dashboard.html" data-requires-auth data-href="dashboard.html" id="navDashboard">Dashboard</a>
+      <a href="book-a-wash.html">Book a Wash</a>
+      <a href="tracking.html">Tracking</a>
+      <a href="washer-profile.html" data-requires-auth data-href="washer-profile.html" id="navProfile">Profile</a>
+      <a href="#" id="logoutBtn" class="logout-link">Logout</a>
+    </nav>
+
+      <div class="auth-buttons">
+        <button id="logoutBtnTop" class="btn btn primary">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Top title bar -->
+    <!-- My Profile -->
+<section class="page-strip">
+  <div class="container strip-inner">
+    <h1>My Profile</h1>
+
+    <div class="strip-user">
+      <img src="" alt="User avatar" class="avatar-img" data-avatar="header" />
+      <div class="strip-user-meta">
+        <div class="strip-user-name">Welcome, <b></b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--  User type  -->
+<div class="user-type container">User Type: <b>WASHER</b></div>
+
+
+    <!-- Content -->
+    <section class="container profile-grid">
+
+      <!-- Personal Info (card) -->
+      <article class="card personal-card">
+        <h2 class="section-title">Personal Info</h2>
+
+        <div class="pi-grid">
+          <div class="avatar-actions">
+            <img class="avatar" src="" alt="Profile photo" />
+
+            <div class="avatar-buttons">
+              <button id="addPicBtn" class="btn primary" type="button" style="margin: 10px;">Add Photo</button>
+              <button id="removePicBtn" class="btn danger" type="button">Remove Photo</button>
+              <input id="profilePicInput" type="file" accept="image/*" hidden />
+            </div>
+          </div>
+
+
+          <div class="fields">
+            <label class="fld">
+              <span>Full Name</span>
+              <input type="text" placeholder="john doe" />
+            </label>
+
+            <label class="fld">
+              <span>E-mail address</span>
+              <input type="email" placeholder="johndoe@gmail.com" />
+            </label>
+
+            <label class="fld">
+              <span>Phone number</span>
+              <input type="tel" placeholder="+234562229031" />
+            </label>
+
+            <label class="fld">
+              <span>Address</span>
+              <input type="text" placeholder="02, Ikorodu road, Sango, Lagos." />
+            </label>
+
+            <label class="fld">
+              <span>Bank Details</span>
+              <input type="text" placeholder="GTBank 0000212334" />
+            </label>
+
+            <div class="pi-actions">
+              <button class="btn ghost">Edit</button>
+              <button class="btn accent">Save</button>
+            </div>
+
+            
+           
+            <!-- Washer KYC / Profile form -->
+            
+            <hr style="margin:14px 0;border:0;border-top:1px solid #e9eef5" />
+
+            <h3 class="section-title" style="margin-top:0">Washer KYC</h3>
+
+             
+            <form id="washerKycForm" style="display:grid;gap:10px;">
+              <label class="fld"> 
+                <span>ID Photo (URL)</span>
+                <input type="url" name="idPhotoUrl" id="idPhotoUrl" placeholder="https://..." />
+              </label>
+
+              <div style="display:flex;gap:8px;align-items:center;">
+                <button type="button" class="btn outline btn-sm" id="btnUseMyLocation">Use my current location</button>
+                <span class="hint" style="font-size:12px;color:#7a7a7a;">Auto-fill latitude/longitude</span>
+              </div>
+
+              <div style="display:grid;gap:10px;grid-template-columns:1fr 1fr;">
+                <label class="fld">
+                  <span>Latitude</span>
+                  <input type="number" step="any" name="lat" id="lat" />
+                </label>
+                <label class="fld">
+                  <span>Longitude</span>
+                  <input type="number" step="any" name="lng" id="lng" />
+                </label>
+              </div>
+
+              <label class="fld" style="display:flex;align-items:center;gap:8px;">
+                <input type="checkbox" name="isAvailable" id="isAvailable" style="width: 70px;"/>
+                <span>Available for jobs</span>
+              </label>
+
+              <button type="submit" class="btn primary" id="kycSubmitBtn" >Save / Submit KYC</button>
+            </form>
+
+            <!-- For status + helpful messages -->
+            <div id="washerStatus" style="margin-top:8px;"></div>
+            <div id="washerHints" class="muted" style="font-size:12px;color:#7a7a7a;"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ID Verification -->
+      <article class="idv">
+        <div class="idv-head">
+          <h2 class="section-title">ID Verification</h2>
+          <div class="status">Status: <span class="pending">Pending</span></div>
+        </div>
+
+        <div class="idv-body">
+          <p class="lbl">Means of Identification</p>
+
+          <div class="radios">
+            <label class="radio">
+              <input type="radio" name="idtype" checked />
+              <span>NIN</span>
+            </label>
+            <label class="radio">
+              <input type="radio" name="idtype" />
+              <span>Driver’s license</span>
+            </label>
+          </div>
+
+          <div class="upload-row">
+            <button class="btn primary">Upload</button>
+            <p class="hint">Supported: .pdf, .jpg, .png — Max: 5MB</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card cert-card">
+  <h2 class="section-title">Certification <em>(Optional)</em></h2>
+
+  <ul id="certList" class="cert-list"></ul>
+
+  <div class="cert-actions" style="display:flex; gap:10px; margin-top:10px;">
+    <button class="btn outline btn-sm" id="addCertBtn">
+      <i class="fa-solid fa-plus"></i> Upload New Certification
+    </button>
+    <button class="btn primary btn-sm" id="saveCertsBtn">Save</button>
+    <input id="certFileInput" type="file" accept=".png,.jpg,.jpeg,.pdf" hidden />
+  </div>
+
+  <ul class="cert-notes" style="margin-top:10px;">
+    <li>Supported: PDF, JPG, PNG (max 5MB recommended).</li>
+    <li>Add title and issuer so admins can verify quickly.</li>
+  </ul>
+</article>
+
+
+      <!-- Service Zones -->
+      <article class="card zones-card">
+        <h2 class="section-title">Service Zones</h2>
+        <p class="lbl">Add or Remove Locations where you are available for bookings</p>
+        <p class="lbl">Double tap to remove Locations</p>
+
+        <div class="zones-row" id="zonesContainer">
+          <div class="select"><select>
+            <option>Lekki</option><option>Yaba</option><option>Ikeja</option>
+          </select></div>
+
+          <div class="select"><select>
+            <option>Sango</option><option>Ogudu</option><option>Ikorodu</option>
+          </select></div>
+        </div>
+
+        <div class="zones-actions">
+          <button class="btn ghost btn-sm" id="addZoneBtn">Add more</button>
+          <button class="btn primary" id="saveZonesBtn">Save</button>
+        </div>
+      </article>
+
+      <section class="card">
+  <h3>Change Password</h3>
+  <div class="cp-grid">
+    <input type="password" id="curPwd" placeholder="Current Password" />
+    <input type="password" id="newPwd2" placeholder="New Password" />
+    <input type="password" id="newPwd1" placeholder="Confirm New Password" />
+    <button id="pwdSubmit" class="btn btn primary">Submit</button>
+  </div>
+</section>
+
+
+
+      <!-- Logout  -->
+      <div class="logout-row">
+        <button class="btn primary" id="logoutBtn">Log Out</button>
+      </div>
+    </section>
+  </main>
+
+ <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>DripHaven</h4>
+        <div class="footer-socials">
+          <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-linkedin-in"></i>
+        </a>
+        <a href="https://www.twitter.com" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-x-twitter"></i>
+        </a>
+        </div>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <p><a href="#">About</a></p>
+        <p><a href="book-a-wash.html">Services</a></p>
+        <p><a href="index.html">Testimonials</a></p>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <p><a href="faq.html">FAQs</a></p>
+        <p><a href="#">Contact Us</a></p>
+        <p><a href="faq.html">Help Center</a></p>
+      </div>
+      <div>
+        <h4>Privacy</h4>
+        <p><a href="privacy.html">Privacy Policy</a></p>
+        <p><a href="privacy.html">Terms of Service</a></p>
+      </div>
+      <div>
+        <div class="footer-Contact">
+          <i class="fa-regular fa-envelope contact-mail"></i>
+          <p>driphaven@mail.io</p>
+        </div>
+        <p>+2341234567890</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Global JS -->
+  <script type="module" src="js/global.js"></script>
+    <script type="module" src="js/washer-profile.js"></script>
+</body>
+</html>

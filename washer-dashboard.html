@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DripHaven • Washer Dashboard</title>
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/washer-dashboard.css" />
+    
+  </head>
+
+  <body>
+    <!-- Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">DripHaven</div>
+        <button id="hamburger" class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="main-nav" id="mainNav">
+          <a href="washer-dashboard.html" data-requires-auth data-href="washer-dashboard.html" id="navDashboard">Dashboard</a>
+          <a href="book-a-wash.html">Book a Wash</a>
+          <a href="tracking.html">Tracking</a>
+          <a href="washer-profile.html" data-requires-auth data-href="washer-profile.html" id="navProfile">Profile</a>
+        </nav>
+        <div class="auth-buttons">
+          <button id="logoutBtn" class="btn primary">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dashboard -->
+    <main class="dashboard container">
+      <div class="rolebar rolebar--band">
+        <div class="rolebar-left">
+          <span>Dashboard: <strong>Washer</strong></span>
+          <svg width="12" height="12" viewBox="0 0 24 24" class="chev">
+            <path fill="#fff" d="M7 10l5 5 5-5z"/>
+          </svg>
+        </div>
+
+        <div class="rolebar-right welcome-chip">
+  <!-- Washer profile image or initials -->
+  <div class="avatar">
+    <img id="washerAvatar" alt="Profile"  />
+    
+  </div>
+
+  <div class="welcome-text">
+    <small>Welcome,</small>
+    <strong id="washerName"></strong>
+  </div>
+</div>
+    
+      </div>
+
+      <!-- KPI cards -->
+      <section class="kpis">
+        <!-- Today -->
+        <article class="kpi">
+          <div class="kpi-icon kpi-green" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path fill="#0a3" d="M5 3h14a1 1 0 0 1 1 1v3a2 2 0 0 0-2 2 2 2 0 0 0 2 2v3a2 2 0 0 0-2 2 2 2 0 0 0 2 2v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a2 2 0 0 0 2-2 2 2 0 0 0-2-2V9a2 2 0 0 0 2-2 2 2 0 0 0-2-2V4a1 1 0 0 1 1-1Z"/>
+            </svg>
+          </div>
+          <div class="kpi-body">
+            <h3>₦0</h3>
+            <p>Today</p>
+          </div>
+        </article>
+
+       <!-- Completed Jobs -->
+<article class="kpi">
+  <div class="kpi-icon kpi-gray" aria-hidden="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <!-- check-square icon -->
+      <path fill="#475569"
+        d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm-9 14l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>
+    </svg>
+  </div>
+  <div class="kpi-body">
+    <h3>0</h3>
+    <p>Completed Jobs</p>
+  </div>
+</article>
+
+
+        <!-- Pending Jobs -->
+        <article class="kpi">
+          <div class="kpi-icon kpi-orange" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path fill="#d14e00" d="M12 2a10 10 0 1 0 .001 20.001A10 10 0 0 0 12 2zm1 11h5v-2h-4V7h-2v6z"/>
+            </svg>
+          </div>
+          <div class="kpi-body">
+            <h3>5</h3>
+            <p>Pending Jobs</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Action buttons -->
+      <div class="top-actions">
+        <button class="pill-btn">View Available Jobs</button>
+        <button class="pill-btn">View Today’s Schedule</button>
+        <button class="pill-btn">Check Job History</button>
+        <button class="pill-btn" id="btnAddService">Add a service</button>
+
+      </div>
+
+      <!-- Available Jobs + Details -->
+      <section class="jobs-grid">
+        <div> 
+          <!--Available Jobs -->
+        <article class="card triad available">
+          <h4 class="triad-title">Available Jobs</h4>
+          <div id="availableJobsList">
+            <!-- JS renders jobs here -->
+          </div>
+          
+          <a class="view-all" href="#">View All</a>
+        </article>
+      </div>
+      <div>  
+          <!-- Job Details  -->
+        <article class="card triad details">
+          <h4 class="triad-title">Job Details</h4>
+
+          <div class="panel-blue">
+            <div class="detail-meta" style="color: white;">
+              <div><strong>Booking ID:</strong> <span id="detailBookingId">—</span></div>
+              <div><strong>Service:</strong> <span id="detailServiceName">—</span></div>
+              <div><strong>Scheduled:</strong> <span id="detailScheduledTime">—</span></div>
+            </div>
+
+            <div class="detail-action-row" style="margin-top:8px;">
+  <button id="btnComplete" class="row-btn" type="button">✅ Mark Complete</button>
+  <button id="btnDecline" class="row-btn" type="button">❌ Decline</button>
+</div>
+          </div>
+        </article>
+
+
+          <!--  Job Status Update  -->
+        <article class="card triad status">
+          <h4 class="triad-title">Job Status Update</h4>
+
+          <div class="panel-blue">
+            <label class="field-label">Booking Code</label>
+            <div class="field white-inset" id="detailBookingCode">—</div>
+
+            <label class="field-label">Status</label>
+            <div class="field white-inset with-caret" id="detailStatus">—</div>
+
+            <label class="field-label">Upload Photo</label>
+            <div class="upload-row">
+              <div class="upload-bar" id="uploadBar"></div>
+              <input id="proofPhotoInput" type="file" accept="image/*" hidden />
+              <button class="circle-plus" id="btnPickPhoto" type="button" aria-label="Add photo">+</button>
+              <!-- Add below the existing upload-row in Job Status Update -->
+<button id="btnUploadPhoto" class="row-btn" type="button" disabled>Upload Photo</button>
+<img id="proofPreview" alt="proof preview" style="max-width:100%; display:none; margin-top:8px;" />
+
+            </div>
+
+            
+          </div>
+        </article>
+      </div>
+       
+
+     
+      
+
+      </section>
+
+      <!-- Schedule + History -->
+      <section class="schedule card">
+        <h4>Today’s Schedule</h4>
+        <div class="table-wrap">
+          <table>
+            <tr>
+              <th>Time</th><th>Customer</th><th>Car Type</th><th>Service</th><th>Location</th><th>Price</th><th>Status</th>
+            </tr>
+            <!-- JS expects this tbody ID -->
+            <tbody id="scheduleTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="history card">
+        <h4>Job History</h4>
+        <div class="table-wrap">
+          <table>
+            <tr>
+              <th>Date</th><th>Time</th><th>Customer</th><th>Car Type</th><th>Service</th><th>Earnings</th><th>Status</th>
+            </tr>
+            <!-- JS expects this tbody ID -->
+            <tbody id="historyTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Earnings -->
+<section class="earnings card">
+  <h4>Earnings</h4>
+
+  <!-- Wallet Summary -->
+  <div class="section-head">Wallet Summary</div>
+  <div class="panel wallet">
+    <dl class="wallet-grid">
+      <div class="row">
+        <dt>Last Withdrawal:</dt>
+        <dd id="lastWithdrawal">—</dd>
+      </div>
+      <div class="row">
+        <dt>Wallet Balance:</dt>
+        <dd><span id="walletBalance">₦0</span> <a class="withdraw" href="#">Withdraw to Bank</a></dd>
+      </div>
+      <div class="row">
+        <dt>Next Settlement Cycle:</dt>
+        <dd id="nextSettlement">—</dd>
+      </div>
+    </dl>
+  </div>
+
+  <!-- Completed Jobs -->
+  <div class="section-head">Completed Jobs (Last 7 Days)</div>
+  <div class="panel completed-jobs">
+    <div class="table-wrap">
+      <table>
+        <tr><th>Date</th><th>Time</th><th>Customer</th><th>Car Type</th><th>Service</th><th>Earnings</th></tr>
+        <tbody id="earningsTbody"></tbody>
+      </table>
+    </div>
+
+    <ul class="mini-stats">
+      <li><span class="dot dot-green"></span> Total Earnings This Week: <strong id="totalEarningsWeek">₦0</strong></li>
+      <li><span class="dot dot-blue"></span> Jobs Completed: <strong id="jobsCompletedWeek">0</strong></li>
+      <li><span class="dot dot-red"></span> Jobs Cancelled: <strong id="jobsCancelledWeek">0</strong></li>
+    </ul>
+  </div>
+
+  <!-- My Services (Washer) -->
+<section class="services card">
+  <h4>Your Services</h4>
+  <div id="washerServicesList" class="services-grid" aria-live="polite"></div>
+
+</section>
+
+
+  <!-- Performance Badge  -->
+  <div class="section-head">Performance Badge</div>
+  <div class="panel performance">
+    <ul class="ticks">
+      <li>🥇 Gold Washer</li>
+      <li>✅ 96% Job Completion Rate</li>
+      <li>⭐ 4.8 Average Rating (last 20 reviews)</li>
+      <li>🎯 Achieve 5 more completed jobs to reach Elite status!</li>
+    </ul>
+  </div>
+</section>
+
+      <!-- Feedback + Support -->
+      <section class="rate-support">
+        <section class="rate card rate-block">
+          <div class="section-head">Rate DripHaven</div>
+          <div class="panel rate-panel">
+            <div class="stars" role="img" aria-label="0 out of 5 stars">
+              <span aria-hidden="true">☆</span>
+              <span aria-hidden="true">☆</span>
+              <span aria-hidden="true">☆</span>
+              <span aria-hidden="true">☆</span>
+              <span aria-hidden="true">☆</span>
+            </div>
+            <button class="rate-btn" type="button">Leave a Review</button>
+          </div>
+        </section>
+
+        <section class="support card support-block">
+          <div class="section-head">Support</div>
+          <div class="panel support-panel">
+            <p class="muted">Need assistance? We’re here to help you!</p>
+            <ul class="support-list">
+              <li>
+                <span class="badge faq" aria-hidden="true">📄</span>
+                <span>Browse <a href="#">FAQs</a></span>
+              </li>
+              <li>
+                <span class="badge email" aria-hidden="true">✉️</span>
+                <span>Contact Support via Email
+                  <a href="mailto:support@driphaven.com">support@driphaven.com</a>
+                </span>
+              </li>
+              <li>
+                <span class="badge time" aria-hidden="true">⏱</span>
+                <span>Response time: within 24 hours</span>
+              </li>
+              <li>
+                <span class="badge ticket" aria-hidden="true">📝</span>
+                <span>Submit a Support Request
+                  <a href="#">[Submit a Ticket]</a>
+                </span>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h4>DripHaven</h4>
+          <div class="footer-socials">
+            <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="https://www.twitter.com" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-x-twitter"></i>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <p><a href="#">About</a></p>
+          <p><a href="book-a-wash.html">Services</a></p>
+          <p><a href="index.html">Testimonials</a></p>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <p><a href="faq.html">FAQs</a></p>
+          <p><a href="#">Contact Us</a></p>
+          <p><a href="faq.html">Help Center</a></p>
+        </div>
+        <div>
+          <h4>Privacy</h4>
+          <p><a href="privacy.html">Privacy Policy</a></p>
+          <p><a href="privacy.html">Terms of Service</a></p>
+        </div>
+        <div>
+          <div class="footer-Contact">
+            <i class="fa-regular fa-envelope contact-mail"></i>
+            <p>driphaven@mail.io</p>
+          </div>
+          <p>+2341234567890</p>
+        </div>
+      </div>
+    </footer>
+
+   
+    <script type="module" src="js/config.js"></script>
+    <script type="module" src="js/global.js"></script>
+    <script type="module" src="js/washer-dash.js"></script>
+  </body>
+</html>
+

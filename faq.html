@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Help Center | DripHaven</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/faq.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">Drip<span>Haven</span></div>
+
+      <!-- Desktop Nav -->
+      <nav class="main-nav" id="mainNav">
+      <a href="dashboard.html" data-requires-auth data-href="dashboard.html" id="navDashboard">Dashboard</a>
+      <a href="book-a-wash.html">Book a Wash</a>
+      <a href="tracking.html">Tracking</a>
+      <a href="car-owner-profile.html" data-requires-auth data-href="car-owner-profile.html" id="navProfile">Profile</a>
+    </nav>
+
+      <!-- Desktop buttons + hamburger -->
+      <div class="header-actions ">
+        <button class="btn primary header-actions-btn" id="loginBtn">Log In</button>
+        <button class="btn primary header-actions-btn" id="signUpBtn">Sign Up</button>
+        <button id="hamburger" class="hamburger" aria-label="Toggle menu">☰</button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="#book">Book a Wash</a>
+        <a href="#tracking">Tracking</a>
+        <a href="#profile">Profile</a>
+        <div class="divider"></div>
+        <button class="btn primary">Log In</button>
+        <button class="btn primary">Sign Up</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="faq-hero">
+    <div class="container">
+      <h1>How can we help you today?</h1>
+      <p>Find answers, contact support, or learn more about using DripHaven.</p>
+      <div class="faq-search">
+        <input type="text" placeholder="Search FAQs or topics">
+        <button><i class="fa fa-search"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq-section">
+    <div class="container">
+      <h2>FAQs</h2>
+      <p class="faq-subtext"><span>Got Questions?</span> We've Got Answers.</p>
+
+      <div class="faq-item">
+        <button class="faq-title">Booking & Cancellations <i class="fa fa-chevron-down"></i></button>
+        <div class="faq-content">
+          <p><strong>How do I book a wash?</strong><br> You can book directly from the “Book a Wash” page after logging into your account.</p>
+          <p><strong>Can I cancel or reschedule?</strong><br> Yes! You can cancel or reschedule from your dashboard under “My Bookings”.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-title">Payments <i class="fa fa-chevron-down"></i></button>
+        <div class="faq-content">
+          <p><strong>What payment methods are supported?</strong><br> We accept credit/debit cards, bank transfers, and secure wallet payments.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-title">Account <i class="fa fa-chevron-down"></i></button>
+        <div class="faq-content">
+          <p><strong>How do I update my profile?</strong><br> Navigate to your profile section and click “Edit Profile”.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact-section">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <h3>Contact Information</h3>
+        <p>Reach Out to Us Anytime</p>
+        <p><i class="fa-regular fa-envelope"></i> E-mail: driphaven.mail.io</p>
+        <p><i class="fa-brands fa-whatsapp"></i> Whatsapp: +2348210030457</p>
+        <p><i class="fa-solid fa-phone"></i> Phone: +2341234567890</p>
+      </div>
+
+      <div class="contact-form">
+        <h4>Get in touch!</h4>
+        <form>
+          <input type="text" placeholder="Name" required>
+          <input type="email" placeholder="E-mail" required>
+          <input type="text" placeholder="Phone number" required>
+          <textarea placeholder="Message" rows="4" required></textarea>
+          <button type="submit" class="btn primary">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+   <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>DripHaven</h4>
+        <div class="footer-socials">
+          <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-linkedin-in"></i>
+        </a>
+        <a href="https://www.twitter.com" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-x-twitter"></i>
+        </a>
+        </div>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <p><a href="#">About</a></p>
+        <p><a href="book-a-wash.html">Services</a></p>
+        <p><a href="index.html">Testimonials</a></p>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <p><a href="faq.html">FAQs</a></p>
+        <p><a href="#">Contact Us</a></p>
+        <p><a href="faq.html">Help Center</a></p>
+      </div>
+      <div>
+        <h4>Privacy</h4>
+        <p><a href="privacy.html">Privacy Policy</a></p>
+        <p><a href="privacy.html">Terms of Service</a></p>
+      </div>
+      <div>
+        <div class="footer-Contact">
+          <i class="fa-regular fa-envelope contact-mail"></i>
+          <p>driphaven@mail.io</p>
+        </div>
+        <p>+2341234567890</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- global js -->
+<script src="js/global.js" defer></script>
+
+<!-- faq.js-->
+<script type="module" src="js/faq.js"></script>
+</body>
+</html>

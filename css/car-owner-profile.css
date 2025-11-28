@@ -1,0 +1,171 @@
+/* --- Car Owner Profile (MOBILE-FIRST) --- */
+
+:root {
+  --panel: #ffffff;
+  --line: #e6e8ee;
+  --muted-2: #667085;
+  --brand: var(--primary);
+  --accent-2: var(--accent);
+  --radius-lg: 14px;
+}
+
+.page { background: var(--bg); }
+
+/* === Owner Bar (mobile-first) === */
+.owner-bar{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:100%;
+  max-width:480px;
+  margin:12px auto;
+  padding:14px 16px;
+  color:#fff;
+  border-radius:22px;
+  background: linear-gradient(180deg, #1030d1, #0a1aa8);
+  box-shadow: 0 8px 22px rgba(16,48,209,.18);
+}
+.role-label{ font-size:14px; font-weight:700; letter-spacing:.2px; }
+.owner-right{ display:flex; flex-direction:column; align-items:center; gap:6px; }
+.avatar-small{
+  width:40px; height:40px; border-radius:50%;
+  object-fit:cover; border:2px solid rgba(255,255,255,.9);
+  box-shadow:0 3px 10px rgba(0,0,0,.18);
+}
+.welcome{ font-size:14px; font-weight:500; opacity:.95; }
+/* Layout (mobile column, centered) */
+.profile-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;               /* center all cards */
+  justify-content: flex-start;
+  gap: 16px;
+  padding: 16px 1rem;
+}
+
+/* Cards */
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 1px 0 rgba(16, 24, 40, 0.02);
+  width: 100%;
+  max-width: 480px;                  /* readable on phones */
+  margin-inline: auto;
+}
+.card > .card-head {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.card > .card-head h3 { font-size: 15px; font-weight: 700; }
+.card > .card-body { padding: 16px; }
+
+/* Personal Info (mobile = single column) */
+.personal-wrap {
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: center;             /* center avatar + fields */
+  gap: 16px;
+  text-align: center;
+}
+/* Unified avatar sizing */
+.avatar { width: 88px; height: 88px; object-fit: cover; }
+.avatar-small { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+
+/* Buttons row for photo actions */
+.avatar-actions { display: flex; align-items: center; gap: 12px; }
+.avatar-buttons { display: flex; gap: 8px; }
+.btn-sm.danger { background:#c0392b; color:#fff; }
+
+
+.two-col { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.field { display: grid; gap: 6px; }
+.field label { font-size: 13px; color: var(--muted-2); }
+.input, .select {
+  height: 40px; border: 1px solid var(--line); border-radius: 10px;
+  padding: 0 12px; outline: none; background: #fff; font-size: 14px;
+}
+.input:focus, .select:focus, .radio:focus {
+  border-color: #b3c4ff; box-shadow: 0 0 0 3px rgba(49,130,246,.12);
+}
+.actions-row { display: flex; gap: 8px; margin-top: 8px; justify-content: center; }
+.btn-sm {
+  padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line);
+  background: #fff; font-weight: 600; cursor: pointer;
+}
+.btn-sm.primary {
+  background: var(--accent-2); color: #fff;
+  border-color: color-mix(in oklab, var(--accent-2) 70%, #000);
+}
+
+/* ID Verification */
+.id-opts {
+  display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; align-items: center; justify-content: center;
+}
+.radio { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; cursor: pointer; }
+.upload {
+  margin-top: 8px; display: inline-flex; align-items: center; gap: 8px;
+  border: 1px dashed var(--line); background: #fafbff; padding: 8px 12px;
+  border-radius: 10px; cursor: pointer; color: #344054;
+}
+.status { font-size: 13px; text-align: center; }
+.status .pending { color: #dc6803; font-weight: 700; }
+
+/* Payment methods (mobile = stacked) */
+.methods { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 8px; }
+.method {
+  border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: #fff;
+  display: grid; gap: 8px; cursor: pointer;
+  transition: box-shadow .18s ease, border-color .18s ease, transform .1s ease;
+}
+.method:hover { box-shadow: 0 6px 18px rgba(0,0,0,.06); }
+.method.active { border-color: #3157ff; box-shadow: 0 0 0 3px rgba(49,87,255,.12); transform: translateY(-1px); }
+.method h4 { font-size: 14px; font-weight: 800; }
+.bank-box {
+  background: #f8fafc; border: 1px dashed #d0d5dd; border-radius: 8px; padding: 10px;
+  font-size: 13px; line-height: 1.4;
+}
+.bank-lines { margin-top: 6px; }
+.note { font-size: 12px; color: #475467; }
+.subtle { font-size: 13px; color: #475467; }
+
+/* Change Password */
+.stack { display: grid; gap: 10px; max-width: 480px; margin-inline: auto; }
+.submit-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; justify-content: center; }
+.btn-lg {
+  padding: 10px 16px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--accent-2); color: #fff; font-weight: 700; cursor: pointer;
+}
+
+/* Footer spacing fix */
+.footer-spacer { height: 16px; }
+
+
+
+/* ≥720px: make fields two columns; owner bar spreads horizontally */
+@media (min-width: 720px) {
+  .two-col { grid-template-columns: 1fr 1fr; }
+  .personal-wrap { text-align: left; justify-items: start; }
+  .owner-bar{
+    max-width:920px;
+    flex-direction:row;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 18px;
+  }
+  .owner-right{ flex-direction:row; gap:10px; }
+  .logout-link{display:none;}
+}
+
+/* ≥900px: 3-column payment methods */
+@media (min-width: 900px) {
+  .methods { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ≥980px: allow wider cards but keep centered */
+@media (min-width: 980px) {
+  .card, .stack { max-width: 920px; }
+}

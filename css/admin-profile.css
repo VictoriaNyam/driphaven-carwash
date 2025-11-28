@@ -1,0 +1,275 @@
+
+/* "My Profile" strip  */
+.page-strip{
+  background:#0b2aa8;
+  color:#fff;
+  border-radius: 50px;
+  margin: 10px;
+}
+.strip-inner{
+  display:flex;
+  flex-direction:column;
+  gap:.6rem;
+  align-items:flex-start;
+  padding:10px 16px
+}
+.page-strip h1{
+  margin:0;
+  font-size:18px;
+  font-weight:800
+}
+.strip-user{display:flex;
+  align-items:center;
+  gap:.6rem;
+  
+}
+.strip-user img{
+  width:28px;
+  height:28px;
+  border-radius:999px;
+  border:2px solid #ffffff40;
+  object-fit:cover}
+
+/* User type line  */
+.user-type{padding:10px 16px;color:#0f172a;border-bottom:1px solid #e5e7f5}
+
+/* ===== Cards ===== */
+.card{
+  background:#fff;
+  border:1px solid #d9e1f5;
+  border-radius:12px;
+  padding:16px;
+  margin:14px ;
+}
+.card-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 0 16px 12px;
+  border-bottom:1px solid var(--line);
+}
+.card-head h3{
+  margin:0;
+  font-size:18px;
+  font-weight:800;
+}
+.card-title{
+  font-size:18px;
+  margin:0 0 12px 0
+}
+/* ===== Personal Info layout (mobile first) ===== */
+.card--pi{
+  padding-top:18px
+}
+.pi-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:16px
+}
+.pi-photo img{
+  width:190px;
+  height:190px;
+  object-fit:cover;
+  border-radius:12px;
+  border:1px solid #d9e1f5;
+  display:block
+}
+.pi-form{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+  align-content:start
+}
+.fg{
+  display:flex;
+  flex-direction:column;
+  gap:6px}
+.fg span{
+  font-weight:700;
+  color:#111827
+}
+.fg input{
+  height:42px;
+  padding:0 12px;
+  border:1.3px solid #cfd6ea;
+  border-radius:8px;
+  background:#fff;
+  font-size:15px;
+  color:#0e1423
+}
+
+/* action buttons: stacked under inputs on mobile */
+.pi-actions{
+  display:flex;
+  gap:10px;
+  justify-content:flex-end;
+  margin-top:6px}
+/* ID Verification (mobile) */
+.status{
+  font-size:.92rem;
+  color:#1f2937
+}
+.pending{
+  color:#e11d48;
+  font-weight: 700;
+}
+.card--plain{
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none;
+}
+.card--plain .card-head{
+  padding-left: 0;
+  padding-right: 0;
+  border-bottom: 0;               /* no inner divider */
+}
+.card--plain .card-body{
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Put the Upload button on the LEFT (not right) */
+.card--plain .id-row{
+  justify-content: flex-start;     
+  gap: 12px;                      
+}
+.card--plain .upload-btn{
+  margin-left: 0;                 
+}
+.radio{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:.92rem;
+  color:#111827}
+.radio input{accent-color:var(--primary)}
+
+/* Preferences  */
+
+/* Mobile defaults */
+.prefs-grid { display: grid; gap: 16px; }
+.prefs-group h4 { font-size: 1.05rem; font-weight: 800; margin: 0 0 8px; }
+
+/* Alerts list: 1 column on small screens by default */
+.alerts-grid{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px 16px;
+}
+.alerts-grid label{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .94rem;
+  color: #111;
+}
+
+/* Notification methods list  */
+.checks{ display: flex; 
+  gap: 8px; }
+.checks label{ 
+  display: inline-flex; 
+  align-items: center; 
+  gap: 8px; 
+
+}
+
+/* Dashboard Overview pills: blue background, white text */
+.switches{ display: grid; gap: 12px; }
+.switch-pill{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: #0a74cf;
+  color: #fff;
+  border: 1px solid #0a74cf;
+  font-weight: 700;
+  cursor: pointer;
+  width: 70%;
+}
+.switch-pill input{
+  accent-color: #ffffff;
+  width: 16px; height: 16px;
+}
+
+
+/* Change Password */
+.cp-grid{display:grid;gap:10px}
+.cp-grid input{
+  height:36px;padding:0 10px;border:1px solid #cdd8ff;border-radius:8px;background:#fff
+}
+
+/* Logout (mobile) */
+.logout-row{display:flex;justify-content:flex-start}
+
+
+/* ≥ 480px  */
+@media (min-width: 480px){
+  .pi-photo img{width:140px;height:140px}
+}
+ .alerts-grid{
+    grid-template-columns: repeat(2, minmax(180px, 1fr));
+    gap: 12px 24px;
+  }
+
+/* ≥ 760px */
+@media (min-width: 760px){
+  .prefs-grid{ gap: 20px; }
+  .switches{
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+    gap: 14px 18px;
+  }
+  .strip-inner{flex-direction:row;align-items:center;justify-content:space-between}
+  .id-row{flex-direction:row;align-items:center;justify-content:space-between}
+  .right{justify-content:flex-end}
+  .logout-row{justify-content:flex-end}
+  .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* ≥ 980px (desktop) */
+@media (min-width: 980px){
+  
+  .pi-grid{
+    grid-template-columns:260px 1fr;
+    column-gap: 28px;
+    align-items: start;
+  }
+  .form-grid{grid-template-columns:1fr 1fr}
+  .pref-grid{grid-template-columns:1fr 1fr}
+  
+  .pi-grid{
+    grid-template-columns: 260px 1fr;
+    column-gap: 28px;
+    align-items:start;
+  }
+  .pi-photo{padding-top:6px}
+  .pi-photo img{
+    width:230px;
+    height:230px}
+
+  .pi-form{
+    grid-template-columns: 520px;      /* fixed column width like the design */
+    row-gap:14px;
+    position:static;
+    padding-right:0;               /* room for buttons to align right */
+  }
+
+  /* Buttons sit bottom-right of the Personal Info form */
+  .pi-actions{
+    position:static;
+    display:flex; 
+    gap:10px; 
+    justify-content:flex-end;
+  }
+
+  
+  .strip-inner{flex-direction:row;
+    align-items:center;
+    justify-content:space-between
+  }
+  .strip-user{
+  margin-left:auto
+}
+}

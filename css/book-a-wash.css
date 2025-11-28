@@ -1,0 +1,316 @@
+/* ===== Page base ===== */
+.section { padding-block: 24px; }
+.section-title { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+.section-intro { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+
+/* ===== Hero ===== */
+.hero {
+  background: url("../assets/images/Rectangle\ 6007.png");
+}
+.hero-grid {
+  display: grid;
+  gap: 16px;
+  align-items: center;
+}
+.hero-copy h1 { font-size: 26px; line-height: 1.2; margin-bottom: 8px; color: #0b1a3f; }
+.hero-copy p { color: #4c5a73; margin-bottom: 12px; }
+.btn.cta { background: var(--accent); color: #fff; border-radius: 999px; padding: 10px 16px; }
+.btn.cta:hover { filter: brightness(.95); }
+
+.hero-media img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 20px 50px rgba(0,0,0,.12);
+}
+
+/* ===== Steps ===== */
+.step { margin-top: 22px; }
+.step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.step-num {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: #0b2aa8; color: #fff; display: inline-grid; place-items: center; font-weight: 700;
+}
+.step-sub { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+
+/* ===== Vehicle options ===== */
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.option-card {
+  background: var(--card-bg);
+  border: 1px solid #e6e8ef;
+  border-radius: var(--radius);
+  padding: 14px 10px;
+  text-align: center;
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: box-shadow .18s ease, transform .18s ease;
+}
+.option-card i { font-size: 20px; color: #122266; }
+.option-card span { font-size: 12px; }
+.option-card input { display: none; }
+
+/* active (radio checked) */
+.option-card:has(input:checked){
+  outline: 2px solid #0b2aa8;
+  box-shadow: 0 10px 28px rgba(0,31,142,.12);
+}
+/* --- Slider shell (mobile) --- */
+.vehicle-slider{
+  position: relative;
+}
+
+/* Scrollable track */
+.vehicles-track{
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 68%;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 2px 8px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.vehicles-track::-webkit-scrollbar{ display:none; }
+
+/* Cards snap one-by-one */
+.vehicle-card{
+  scroll-snap-align: start;
+  min-height: 120px;
+}
+
+/* Make the image-first cards look nice in a slider */
+.vehicle-card { padding: 12px 10px 10px; gap: 10px; }
+.vehicle-img { width: 72px; height: 50px; object-fit: contain; display:block; filter: drop-shadow(0 2px 6px rgba(0,0,0,.08)); transition: transform .18s ease; }
+.vehicle-card:has(input:checked) .vehicle-img{ transform: translateY(-1px) scale(1.02); }
+
+/* Prev/Next buttons */
+.veh-nav{
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid #e6e8ef; background: #fff;
+  display: grid; place-items: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,.08);
+  z-index: 2;
+}
+.veh-nav i{ font-size: 14px; color:#0b2aa8; }
+.veh-nav.prev{ left: -4px; }
+.veh-nav.next{ right: -4px; }
+
+/* ===== Pricing ===== */
+.pricing-grid{
+  display: grid;
+  gap: 12px;
+}
+.price-card{
+  background: #fff;
+  border: 1px solid #e6e8ef;
+  border-radius: 14px;
+  padding: 14px;
+  display: grid;
+  gap: 8px;
+}
+.price-card h4{ font-size: 14px; font-weight: 700; }
+.price{ font-size: 22px; font-weight: 800; color: #0b1a3f; }
+.duration{ font-size: 12px; color: var(--muted); }
+.features{ list-style: none; display: grid; gap: 6px; font-size: 12px; color:#334; }
+.btn.book-btn{ align-self: start; background: #0b2aa8; color:#fff; border-radius:10px; padding:8px 12px; }
+/* --- Wash Packages: slider on mobile --- */
+.packages-slider { position: relative; }
+
+.packages-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 86%;           /* show one card, peek next */
+  gap: 12px;
+  overflow-x: auto;
+  padding: 2px 8px 8px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.packages-track::-webkit-scrollbar { display: none; }
+
+/* Cards snap nicely */
+.packages-track .price-card {
+  scroll-snap-align: start;
+  min-height: 100%;
+  transition: transform .18s ease;
+}
+.packages-track .price-card:active { transform: scale(.995); }
+
+/* Prev/Next buttons */
+.pkg-nav{
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid #e6e8ef; background: #fff;
+  display: grid; place-items: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,.08);
+  z-index: 2;
+}
+.pkg-nav i{ font-size: 14px; color:#0b2aa8; }
+.pkg-nav.prev{ left: -6px; }
+.pkg-nav.next{ right: -6px; }
+
+
+/* ===== Location select ===== */
+.select-wrap{
+  position: relative; width: 100%; max-width: 320px;
+}
+.select-wrap select{
+  width: 100%; appearance: none; padding: 10px 36px 10px 12px;
+  border-radius: 10px; border:1px solid #e6e8ef; background:#fff; font-weight:600;
+}
+.select-wrap i{
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color:#6b7280;
+}
+.muted{ color: var(--muted); }
+.small{ font-size: 12px; }
+
+/* ===== Booking form (dark card) ===== */
+.form-card{
+  background: #0f172a;
+  color: #e5e7eb;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 14px 40px rgba(2,6,23,.25);
+  display: grid; gap: 12px;
+}
+.form-card h4{ text-align:center; font-size: 14px; margin-bottom: 6px; color:#cbd5e1; }
+.form-row{ display: grid; gap: 8px; }
+.form-row .row-2{ display: grid; grid-template-columns: 1fr; gap: 8px; }
+.form-card label{ font-size: 12px; color:#cbd5e1; }
+.form-card input{
+  width: 100%; background: #0b1220; border:1px solid #1f2937; border-radius: 10px;
+  padding: 10px 12px; color: #fff;
+}
+
+/* ===== Payment (mobile-first) ===== */
+.pay-grid {
+  display: grid;
+  gap: 12px;
+  overflow-x: hidden;           /* prevent side scroll */
+}
+
+.pay-card {
+  width: 100%;
+  max-width: 100%;
+  background: #fff;
+  border: 1px solid #e6e8ef;
+  border-radius: 12px;
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+  box-sizing: border-box;
+}
+
+.pay-card h4 {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field input {
+  width: 100%;
+  border: 1px solid #e6e8ef;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #fff;
+  font-size: 13px;
+}
+
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.btn.small {
+  width: 100%;
+  padding: 10px 0;
+  border-radius: 8px;
+  background: #0b2aa8;
+  color: #fff;
+  font-size: 13px;
+}
+
+
+.pay-card p.muted {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.acct {
+  font-weight: 700;
+  color: #0b1a3f;
+  font-size: 14px;
+}
+
+/* Progress circles */
+.progress-circles{
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px; justify-items: center; margin: 12px 0;
+}
+.circle{
+  width: 160px; aspect-ratio: 1; border-radius: 50%;
+  border: 6px dashed #c8d4ff; display: grid; place-items: center; text-align:center; background:#f8fbff;
+}
+.circle span{ font-size: 12px; color:#274; }
+
+/* Bottom actions */
+.actions{
+  display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; margin-top: 6px;
+}
+.btn.print{ background:#fff; border:1px solid #e6e8ef; }
+.btn.submit.solid{ background: var(--accent); color:#fff; }
+
+/*Responsive  */
+@media (min-width: 768px){
+  .hero-grid{ grid-template-columns: 1.1fr .9fr; gap: 24px; }
+  .hero-copy h1{ font-size: 36px; }
+  .options-grid{ grid-template-columns: repeat(3, 1fr); }
+  .pricing-grid{ grid-template-columns: repeat(2, 1fr); }
+  .form-row .row-2{ grid-template-columns: 1fr 1fr; }
+  .pay-grid{ grid-template-columns: repeat(3, 1fr); }
+  .progress-circles{ gap: 28px; }
+  .vehicles-track{
+    overflow: visible;
+    grid-auto-flow: initial;
+    grid-auto-columns: initial;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 0;
+  }
+  .veh-nav{ display: none; }
+  .packages-track{
+    overflow: visible;
+    grid-auto-flow: initial;
+    grid-auto-columns: initial;
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0;
+  }
+  .pkg-nav{ display: none; }
+
+
+
+}
+
+@media (min-width: 1024px){
+  .hero-copy h1{ font-size: 42px; }
+  .pricing-grid{ grid-template-columns: repeat(4, 1fr); }
+  .options-grid{ grid-template-columns: repeat(6, 1fr); }
+  .section { padding-block: 36px; }
+  .progress-circles{ gap: 60px; }
+  .vehicles-track{ grid-template-columns: repeat(6, 1fr); }
+  .packages-track{ grid-template-columns: repeat(4, 1fr); }
+}

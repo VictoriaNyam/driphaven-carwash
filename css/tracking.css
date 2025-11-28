@@ -1,0 +1,192 @@
+/* === Tracking Page Styles === */
+
+.tracking-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 80px 10%;
+  background: url("../assets/images/Rectangle 6002.png") center/cover no-repeat;
+  flex-wrap: wrap;
+}
+
+.tracking-hero-text {
+  max-width: 500px;
+}
+
+.tracking-hero-text h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #0a2a4a;
+}
+
+.tracking-hero-text p {
+  color: #555;
+  margin: 15px 0;
+}
+
+.tracking-hero-text button {
+  background: #ff6b00;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.tracking-hero-text button:hover {
+  background: #e65c00;
+}
+
+.tracking-hero img {
+  max-width: 400px;
+  border-radius: 10px;
+  width: 100%;
+}
+
+.track-search {
+  text-align: center;
+  padding: 40px 10%;
+  background: #f9f9f9;
+}
+
+.track-search input {
+  background: none;
+  width: 300px;
+  max-width: 80%;
+  padding: 15px 20px;
+  border-radius: 8px;
+  border: 1px solid #008DD5;
+  outline: none;
+}
+
+.track-search button {
+  background: #ff6b00;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  margin-left: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.map-section {
+  padding: 40px 10%;
+  display: flex;
+  justify-content: center;
+}
+
+.map-box {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  max-width: 900px;
+  width: 100%;
+}
+
+.map-placeholder {
+  height: 350px;
+  border-radius: 10px;
+  background: url('images/map-placeholder.jpg') center/cover no-repeat;
+  margin-top: 10px;
+}
+
+.map-details {
+  background: #0077ff10;
+  color: #000;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.washer-info {
+  padding: 60px 10%;
+}
+
+.washer-card {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  flex-wrap: wrap;
+}
+
+.washer-card img {
+  width: 200px;
+  height: 200px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.washer-info-text h3 {
+  font-size: 1.2rem;
+  margin-bottom: 5px;
+}
+
+.washer-info-text p {
+  margin: 5px 0;
+  color: #333;
+}
+
+.rating-box {
+  background: #0077ff;
+  color: #fff; /* all text inside box is white */
+  border-radius: 10px;
+  padding: 10px 15px;
+  margin-top: 10px;
+  text-align: center;
+  width: fit-content;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.rating-box span {
+  display: block;
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: #fff;
+}
+
+
+.washer-card .actions {
+  margin-top: 15px;
+}
+
+.washer-card .actions button {
+  background: #ff6b00;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.washer-card .actions button:hover {
+  background: #e65c00;
+}
+
+@media (max-width: 768px) {
+  .tracking-hero {
+    text-align: center;
+  }
+
+  .tracking-hero img {
+    margin-top: 20px;
+  }
+
+  .washer-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .washer-card img {
+    width: 150px;
+    height: 150px;
+  }
+}

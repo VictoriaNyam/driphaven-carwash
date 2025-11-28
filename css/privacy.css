@@ -1,0 +1,85 @@
+/* PRIVACY & TERMS PAGE  */
+
+.privacy-container {
+  padding: 2rem 1rem;
+  color: #111;
+  line-height: 1.7;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* Each section */
+.policy-section {
+  margin-bottom: 3rem;
+}
+
+/* Section titles */
+.policy-section h2 {
+  color: #061389;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+/* "Last updated" text */
+.policy-section .updated {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 1.2rem;
+}
+
+/* Indentation area under each title */
+.policy-content {
+  margin-left: 1.6rem;      
+  padding-right: 1rem;   
+}
+
+/* Headings inside sections */
+.policy-content h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Paragraphs and text */
+.policy-content p {
+  margin-bottom: 0.8rem;
+  color: #222;
+}
+
+/* Lists */
+.policy-content ol {
+  padding-left: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.policy-content ul {
+  list-style: disc;
+  margin: 0.3rem 0 1rem;
+}
+
+.policy-content li {
+  margin-bottom: 0.5rem;
+}
+
+/* Tablet & Desktop */
+@media (min-width: 768px) {
+  .privacy-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+  }
+
+  .policy-section h2 {
+    font-size: 1.8rem;
+  }
+
+  .policy-content {
+    margin-left: 2.5rem; 
+
+  .policy-content h3 {
+    font-size: 1.1rem;
+  }
+}
+  }

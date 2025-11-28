@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tracking | DripHaven</title>
+
+  <!-- Global + Page Styles -->
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/tracking.css" />
+
+  <!-- Icons used in footer -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- JS (modules) -->
+  <script type="module" src="js/config.js"></script>
+  <script type="module" src="js/global.js"></script>
+  <script type="module" src="js/tracking.js"></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">Drip<span>Haven</span></div>
+
+      <!-- Desktop Nav -->
+      <nav class="main-nav" id="mainNav">
+        <a href="dashboard.html" data-requires-auth data-href="dashboard.html" id="navDashboard">Dashboard</a>
+        <a href="book-a-wash.html">Book a Wash</a>
+        <a href="tracking.html" class="active">Tracking</a>
+        <a href="" data-requires-auth data-href="" id="navProfile">Profile</a>
+      </nav>
+
+      <!-- Desktop buttons + hamburger -->
+      <div class="header-actions">
+        <button class="btn primary header-actions-btn" id="loginBtn">Log In</button>
+        <button class="btn primary header-actions-btn" id="signUpBtn">Sign Up</button>
+        <!-- Hamburger-->
+        <button id="hamburger" class="hamburger" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="dashboard.html" data-requires-auth data-href="dashboard.html" id="mDashboard">Dashboard</a>
+        <a href="book-a-wash.html">Book a Wash</a>
+        <a href="tracking.html" class="active">Tracking</a>
+        <a href="car-owner-profile.html" data-requires-auth data-href="car-owner-profile.html" id="mProfile">Profile</a>
+        <div class="divider"></div>
+        <a id="loginBtn">Log In</a>
+        <a id="signUpBtn">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="tracking-hero">
+    <div class="tracking-hero-text">
+      <h1>Live GPS Tracking for Smarter Car Management</h1>
+      <p>Stay connected with your vehicle using advanced GPS technology and intuitive tools.</p>
+      <button type="button" aria-disabled="true">Check Vehicle’s Location</button>
+    </div>
+    <img src="assets/images/Rectangle 215 (1).png" alt="GPS Tracking Dashboard">
+  </section>
+
+  <!-- Tracking Input Section -->
+  <section class="track-search">
+    <input type="text" placeholder="Input Vehicle’s ID Number" aria-label="Vehicle ID">
+    <button type="button">Track</button>
+  </section>
+
+  <!-- Map Section -->
+  <section class="map-section">
+    <div class="map-box">
+      <div class="map-details">
+        <strong>Vehicle’s Detail:</strong> — <br>
+        <strong>Estimated Time of Arrival:</strong> —
+      </div>
+      <div class="map-placeholder"></div>
+    </div>
+  </section>
+
+  <!-- Washer Info Section -->
+  <section class="washer-info">
+    <h2>Washer Info Card</h2>
+    <div class="washer-card">
+      <img src="" alt="Washer Photo">
+      <div class="washer-info-text">
+        <h3>Name: —</h3>
+        <p>Washer ID: —</p>
+        <div class="rating-box">—</div>
+        <div class="actions">
+          <button type="button">Call</button>
+          <button type="button">Message</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>DripHaven</h4>
+        <div class="footer-socials">
+          <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="https://www.twitter.com" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-x-twitter"></i>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <p><a href="#">About</a></p>
+        <p><a href="book-a-wash.html">Services</a></p>
+        <p><a href="index.html">Testimonials</a></p>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <p><a href="faq.html">FAQs</a></p>
+        <p><a href="#">Contact Us</a></p>
+        <p><a href="faq.html">Help Center</a></p>
+      </div>
+      <div>
+        <h4>Privacy</h4>
+        <p><a href="privacy.html">Privacy Policy</a></p>
+        <p><a href="privacy.html">Terms of Service</a></p>
+      </div>
+      <div>
+        <div class="footer-Contact">
+          <i class="fa-regular fa-envelope contact-mail"></i>
+          <p>driphaven@mail.io</p>
+        </div>
+        <p>+2341234567890</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

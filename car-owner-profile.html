@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>DripHaven • My Profile</title>
+
+    <!-- Global header/footer styles -->
+    <link rel="stylesheet" href="./css/global.css" />
+    <!-- Page styles -->
+    <link rel="stylesheet" href="./css/car-owner-profile.css" />
+
+    <!-- Font Awesome (social + small UI icons) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body class="page">
+    <!--Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">DripHaven</div>
+
+        <!-- Hamburger  -->
+        <button id="hamburger" class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="main-nav" id="mainNav">
+      <a href="owner-dashboard.html" data-requires-auth data-href="owner-dashboard.html" id="navDashboard">Dashboard</a>
+      <a href="book-a-wash.html">Book a Wash</a>
+      <a href="tracking.html">Tracking</a>
+      <a href="car-owner-profile.html" data-requires-auth data-href="car-owner-profile.html" id="navProfile">Profile</a>
+      
+    </nav>
+
+       
+      </div>
+    </header>
+
+    <!-- Title bar  -->
+    <section class="page-titlebar">
+      <div class="owner-bar">
+        <div class="role-label">Dashboard: Car Owner</div>
+        <div class="owner-right">
+            <img id="headerAvatar" data-avatar="header"
+     src="assets/images/user-sign-icon-front-side.jpg"
+     alt="User Avatar" class="avatar-small">
+
+            <div class="welcome">Welcome, <strong>Victoria</strong></div>
+        </div>
+    </div>
+    </section>
+
+    <!-- Main  -->
+    <main class="container">
+      <div class="profile-grid">
+        <!-- Personal Info -->
+        <section class="card">
+          <div class="card-head">
+            <h3>Personal Info</h3>
+          </div>
+          <div class="card-body">
+            <div class="personal-wrap">
+              <div class="avatar-actions">
+                <img
+                  class="avatar"
+                  src=""
+                  alt="Profile photo"
+                />
+
+                <div class="avatar-buttons">
+                  <button id="addPicBtn" class="btn-sm primary" type="button">Add Photo</button>
+                  <button id="removePicBtn" class="btn-sm danger" type="button">Remove Photo</button>
+                  <input id="profilePicInput" type="file" accept="image/*" hidden />
+                </div>
+              </div>
+
+
+              <div class="two-col">
+                <div class="field">
+                  <label for="fullName">Full Name</label>
+                  <input id="fullName" class="input" value="Joe Kachi" />
+                </div>
+                <div class="field">
+                  <label for="email">E-mail address</label>
+                  <input id="email" type="email" class="input" value="joekachi@gmail.com" />
+                </div>
+                <div class="field">
+                  <label for="phone">Phone number</label>
+                  <input id="phone" class="input" value="+234567819031" />
+                </div>
+                <div class="field">
+                  <label for="address">Address</label>
+                  <input id="address" class="input" value="02, Bridge, Allen Avenue, Bariga, Lagos." />
+                </div>
+              </div>
+            </div>
+
+            <div class="actions-row">
+              <button class="btn-sm" id="editBtn">Edit</button>
+              <button class="btn-sm primary" id="saveBtn">Save</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ID Verification -->
+        <section class="card">
+          <div class="card-head">
+            <h3>ID Verification</h3>
+            <div class="status">Status: <span class="pending">Pending</span></div>
+          </div>
+          <div class="card-body">
+            <div class="id-opts">
+              <label class="radio"><input type="radio" name="idtype" value="nin" checked /> NIN</label>
+              <label class="radio"><input type="radio" name="idtype" value="dl" /> Driver’s license</label>
+            </div>
+
+            <label class="upload" for="idUpload">
+              <i class="fa-regular fa-file"></i> <span>Upload</span>
+              <input id="idUpload" type="file" accept="image/*,.pdf" hidden />
+            </label>
+          </div>
+        </section>
+
+        <!-- Payment Method -->
+        <section class="card">
+          <div class="card-head">
+            <h3>Payment Method</h3>
+            <div class="subtle">Select Preferred means of payment</div>
+          </div>
+          <div class="card-body">
+            <div class="methods" id="payMethods">
+              <!-- Card Payment -->
+              <div class="method" data-method="card">
+              
+
+              <!-- Bank Transfer -->
+              <div class="method active" data-method="bank">
+                <h4>Bank Transfer</h4>
+                <div class="bank-box">
+                  <div><strong>Transfer Payment Here:</strong></div>
+                  <div class="bank-lines">
+                    <div><strong>1112231467</strong></div>
+                    <div>DripHaven Ltd.</div>
+                    <div>ABC BANK</div>
+                  </div>
+                </div>
+                <div class="note">Make transfer, the system auto-confirms within minutes.</div>
+              </div>
+
+              <!-- Cash On Delivery -->
+              <div class="method" data-method="cod">
+                <h4>Cash On Delivery</h4>
+                <div class="note">
+                  Pay in cash to the Washer at the point of service.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Change Password -->
+        <section class="card">
+          <div class="card-head">
+            <h3>Change Password</h3>
+          </div>
+          <div class="card-body">
+            <div class="stack">
+              <input class="input" type="password" id="curPwd" placeholder="Current Password" />
+              <input class="input" type="password" id="newPwd1" placeholder="Confirm New Password" />
+              <input class="input" type="password" id="newPwd2" placeholder="New Password" />
+              <div class="submit-row">
+                <button class="btn-lg" type="button" id="pwdSubmit">Submit</button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div class="logout-row">
+      <button class="btn btn primary" id="logoutBtn">Log Out</button>
+    </div>
+
+        <div class="footer-spacer"></div>
+      </div>
+    </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>DripHaven</h4>
+        <div class="footer-socials">
+          <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-linkedin-in"></i>
+        </a>
+        <a href="https://www.twitter.com" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-x-twitter"></i>
+        </a>
+        </div>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <p><a href="#">About</a></p>
+        <p><a href="book-a-wash.html">Services</a></p>
+        <p><a href="index.html">Testimonials</a></p>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <p><a href="faq.html">FAQs</a></p>
+        <p><a href="#">Contact Us</a></p>
+        <p><a href="faq.html">Help Center</a></p>
+      </div>
+      <div>
+        <h4>Privacy</h4>
+        <p><a href="privacy.html">Privacy Policy</a></p>
+        <p><a href="privacy.html">Terms of Service</a></p>
+      </div>
+      <div>
+        <div class="footer-Contact">
+          <i class="fa-regular fa-envelope contact-mail"></i>
+          <p>driphaven@mail.io</p>
+        </div>
+        <p>+2341234567890</p>
+      </div>
+    </div>
+  </footer>
+
+
+    <!-- Global JS -->
+    <script type="module"  src="./js/global.js"></script>
+    <script type="module" src="./js/config.js" defer></script>
+
+    <!-- Page logic -->
+    <script src="./js/car-owner-profile.js" defer></script>
+  </body>
+</html>

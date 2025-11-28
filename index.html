@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DripHaven — Car Wash On Demand</title>
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- CSS -->
+<link rel="stylesheet" href="css/global.css">
+<link rel="stylesheet" href="css/home.css">
+
+</head>
+<body>
+
+
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <header class="site-header">
+      <div class="container header-inner">
+    <div class="brand">Drip<span>Haven</span></div>
+
+    <!-- Desktop Nav -->
+    <nav class="main-nav" id="mainNav">
+      <a href="dashboard.html" data-requires-auth data-href="dashboard.html" id="navDashboard">Dashboard</a>
+      <a href="book-a-wash.html">Book a Wash</a>
+      <a href="tracking.html">Tracking</a>
+      <a href="car-owner-profile.html" data-requires-auth data-href="car-owner-profile.html" id="navProfile">Profile</a>
+    </nav>
+
+
+    <!-- Desktop buttons + hamburger -->
+    <div class="header-actions ">
+      <button class="btn primary header-actions-btn" id="loginBtn">Log In</button>
+      <button class="btn primary header-actions-btn" id="signUpBtn">Sign Up</button>
+      <button id="hamburger" class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+  <a href="dashboard.html" data-requires-auth data-href="dashboard.html" id="mDashboard">Dashboard</a>
+  <a href="book-a-wash.html">Book a Wash</a>
+  <a href="tracking.html">Tracking</a>
+  <a href="car-owner-profile.html" data-requires-auth data-href="car-owner-profile.html" id="mProfile">Profile</a>
+  <div class="divider"></div>
+  <a href="#auth" id="mobileLoginLink">Log In</a>
+  <a href="#auth" id="mobileSignUpLink">Sign Up</a>
+</div>
+
+</header>
+
+      
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1 style="color: black;  font-weight: 700;">Get Your <span style="color:#061389 ;">Car</span> <br/><span style="color:#061389 ;"><strong>Sparkling Clean</strong></span><br/>
+          <span style="color:#E45C05 ;">Anytime,</span>  <span style="color:#02a4f5 ;">Anywhere.</span> </h1>
+          <p class="lead" style="color: black;">Book trusted washers in minutes, track your service live, and enjoy a hassle-free wash at your doorstep.</p>
+          <div class="hero-cta">
+            
+              <button class="btn primary" id="bookNow">Book Now</button>
+          </div>
+          <div class="footer-socials socials">
+            <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-linkedin-in"></i>
+        </a>
+        <a href="https://www.twitter.com" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-x-twitter"></i>
+        </a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <picture>
+            <source srcset="assets/images/Rectangle 215.png" media="(min-width:1024px)">
+            <img src="assets/images/Rectangle 215.png" alt="Car being washed" loading="lazy">
+          </picture>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="container about">
+      <div class="about-grid">
+        <img class="about-photo" src="assets/images/Rectangle 216.png" alt="Washers team" loading="lazy">
+        <div class="about-text">
+          <h2 >ABOUT US</h2>
+          <p>We’re on a mission to make car washing faster, easier, 
+              more convenient for everyone. Our platform connects 
+              car owners with reliable mobile washers who come to 
+              you — whether you’re at home, at work, or on the go.</p>
+              <br>
+              <p>No more waiting in line or wondering when your car will 
+              be ready. With real-time tracking, easy booking, secure
+              payments, and role-based dashboards, we’ve built a 
+              system that works for car owners, washers, and fleet 
+              admins alike.</p>
+                <br>
+              <p>Whether you're looking for a quick clean, a full detail, or
+              a better way to manage car wash services, we're here to
+              deliver — with transparency, trust, and total convenience.</p>
+        </div>
+      </div>
+    </section>
+
+   <section class="how" id="how">
+  <div class="container">
+    <h2>How it Works</h2>
+    <h4 class="how-text"><span style="color: black;">A step by step guide</span>
+        <p><span style="color: #061389;"> Your Car Wash, </span><span style="color: #02a4f5;">On Demand</span></p>
+      </h4>
+
+    <ol class="steps">
+      <li>
+        <img src="assets/images/Rectangle 217 (1).png" alt="Create an account" class="step-img">
+        <div class="step-text">
+          <h3>Step 1 </h3>
+          <h3 style="color:#02a4f5;">Create an Account</h3>
+          <p>Sign up as a car owner in seconds.Set your location and vehicle details.</p> 
+          <p></p>
+        </div>
+      </li>
+      <li>
+        <img src="assets/images/Rectangle 218.png" alt="Book a wash" class="step-img">
+        <div class="step-text">
+          <h3>Step 2 </h3>
+          <h3 style="color:#02a4f5;">Book a Wash</h3>
+          <p>Choose your preferred service, date, time and location. Get instant confirmation. </p>
+          <p></p>
+        </div>
+      </li>
+      <li>
+        <img src="assets/images/Rectangle 219.png" alt="Track your washer" class="step-img">
+        <div class="step-text">
+          <h3>Step 3</h3>
+            <h3 style="color:#02a4f5;">Track Your Washer</h3>
+          <p>Follow your washer’s route in real time and get updates from arrival to completion</p>
+          <p></p>
+        </div>
+      </li>
+      <li>
+        <img src="assets/images/Rectangle 220.png" alt="Enjoy the shine" class="step-img">
+        <div class="step-text">
+          <h3>Step 4</h3>
+            <h3 style="color:#02a4f5;">Enjoy the Shine </h3>
+          <p>Once your car is clean, receive a confirmation summary and leave a review! </p>
+           
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+
+<!-- SERVICES -->
+<section id="services" class="services">
+  <div class="container">
+    <h2>Our Services</h2>
+
+    <!-- Slider wrapper -->
+    <div class="services-slider">
+      <div class="services-track" id="servicesTrack">
+
+        <div class="service-card">
+          <img src="assets/images/Rectangle 5853.png" alt="Basic Wash">
+          <h3>Basic Wash</h3>
+          <p>Exterior-only wash to remove dust, dirt, 
+              and grime — perfect for routine maintenance.</p>
+        </div>
+
+        <div class="service-card">
+          <img src="assets/images/Rectangle 5853 (1).png" alt="Interior Detailing">
+          <h3>Full Service Wash</h3>
+          <p>Complete exterior and interior cleaning. 
+              Includes vacuuming, dashboard wipe, and window polish.</p>
+        </div>
+
+        <div class="service-card">
+          <img src="assets/images/Rectangle 5853 (2).png" alt="Engine Wash">
+          <h3>Engine Wash</h3>
+          <p>Thorough cleaning of your car’s engine bay
+          (on request) to help it run cooler and look cleaner.</p>
+        </div>
+
+        <div class="service-card">
+          <img src="assets/images/Rectangle 5853 (3).png" alt="Premium Detail">
+          <h3>Premium Detail</h3>
+          <p>Deep interior and exterior detailing. Includes waxing, tire shine,
+          stain removal, and more — ideal for special occasions or resale prep.</p>
+        </div>
+
+      </div>
+
+      <!-- Slider controls -->
+      <button class="slider-btn prev" id="prevBtn">&#10094;</button>
+      <button class="slider-btn next" id="nextBtn">&#10095;</button>
+    </div>
+  </div>
+</section>
+
+
+<section class="join-experience">
+  <h3 class="join">
+    <span class="orange">Join</span>
+    <span>the</span>
+    <span class="blue">DripHaven</span>
+    <span>Experience...</span>
+  </h3>
+</section>
+   <!-- SIGNUP / LOGIN -->
+<section class="auth container" id="auth">
+  <div class="auth-grid">
+    <!-- Left Image -->
+    <div class="auth-left">
+      <img src="assets/images/Rectangle 5854.png" alt="People" loading="lazy">
+    </div>
+
+    <form id="signupForm" class="card form-card">
+  <h3>Sign Up</h3>
+  <input name="name" placeholder="Name" required />
+  <input type="email" name="email" placeholder="E-mail" required />
+
+  <!-- Role selection -->
+  <select name="role" id="role" required class="role-select">
+    <option value=""> Select Role </option>
+    <option value="user">Car Owner</option>
+    <option value="washer">Car Washer</option>
+    <option value="admin">Admin</option>
+  </select>
+
+  <input type="password" name="password" placeholder="Password" required minlength="8" />
+  <input type="password" name="passwordConfirm" placeholder="Confirm Password" required minlength="8" />
+
+  <label class="checkbox">
+    <input type="checkbox" name="terms" required />
+    I agree to all Terms and Conditions
+  </label>
+
+  <button class="btn primary" type="submit">Sign Up</button>
+</form>
+
+    <!-- Log In -->
+    <form id="loginForm" class="card form-card">
+      <h3>Log In</h3>
+      <p>E-mail</p>
+      <input type="email" name="email"  required />
+      Password
+      <input type="password" name="password" required />
+      <button class="btn primary" type="submit">Login</button>
+    </form>
+  </div>
+</section>
+
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>DripHaven</h4>
+        <div class="footer-socials">
+          <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-linkedin-in"></i>
+        </a>
+        <a href="https://www.twitter.com" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-x-twitter"></i>
+        </a>
+        </div>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <p><a href="#">About</a></p>
+        <p><a href="book-a-wash.html">Services</a></p>
+        <p><a href="index.html">Testimonials</a></p>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <p><a href="faq.html">FAQs</a></p>
+        <p><a href="#">Contact Us</a></p>
+        <p><a href="faq.html">Help Center</a></p>
+      </div>
+      <div>
+        <h4>Privacy</h4>
+        <p><a href="privacy.html">Privacy Policy</a></p>
+        <p><a href="privacy.html">Terms of Service</a></p>
+      </div>
+      <div>
+        <div class="footer-Contact">
+          <i class="fa-regular fa-envelope contact-mail"></i>
+          <p>driphaven@mail.io</p>
+        </div>
+        <p>+2341234567890</p>
+      </div>
+    </div>
+  </footer>
+
+<script type="module" src="./js/config.js"></script>
+  <script src="js/home.js" ></script>
+  <script type="module"src="js/global.js" ></script>
+
+  <script  src="js/signup.js" defer></script>
+  <script src="js/login.js" defer></script>
+
+
+</body>
+</html>

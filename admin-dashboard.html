@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>DripHaven • Admin Dashboard</title>
+
+    <!-- Global header/footer styles -->
+    <link rel="stylesheet" href="./css/global.css" />
+
+    <!-- Dashboard-specific styles -->
+    <link rel="stylesheet" href="./css/admin-dashboard.css" />
+
+    <!-- FontAwesome icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+   <!--chart--> 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" ></script>
+
+  </head>
+  <body>
+    <!-- Header  -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">DripHaven</div>
+
+        <!-- Hamburger (mobile only) -->
+        <button
+          id="hamburger"
+          class="hamburger"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav class="main-nav" id="mainNav">
+      <a href="" data-requires-auth data-href="admin-dashboard.html" id="navDashboard">Dashboard</a>
+      <a href="book-a-wash.html">Book a Wash</a>
+      <a href="tracking.html">Tracking</a>
+      <a href="" data-requires-auth data-href="admin-profile.html" id="navProfile">Profile</a>
+    </nav>
+
+        
+      </div>
+    </header>
+
+    <!-- Dashboard  -->
+    <main class="admin page">
+      <div class="wrap">
+
+        <!-- Top Admin Bar -->
+        <section class="admin-topbar">
+          <div class="admin-topbar__left">
+            <span class="admin-topbar__title">Dashboard: <b>ADMIN</b></span>
+          </div>
+
+          <div class="admin-topbar__right">
+            <div class="welcome-chip">
+              <div class="welcome-chip__avatar">
+                
+                <img id="welcomeAvatar" class="avatar-img" src="" alt="Admin avatar" />
+
+              </div>
+              <div class="welcome-chip__text">
+                <span class="welcome-chip__greet">Welcome,</span>
+                <span class="welcome-chip__name" id="welcomeName">Jeff Robert</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dashboard Overview title bar -->
+        <section class="section-bar" aria-label="Dashboard overview">
+          <h2>Dashboard Overview</h2>
+        </section>
+
+        <!--  blue KPI cards + Revenue -->
+        <section class="overview-container">
+          <div class="overview">
+            <div class="kpi hi">
+              <div class="label">Total Bookings Today</div>
+              <div id="kpiTotalBookingsToday" class="value">—</div>
+              <div class="sub"><span class="up" id="kpiTotalBookingsDelta">+0.0%</span> vs yesterday</div>
+            </div>
+
+            
+
+            <div class="kpi hi">
+              <div class="label">Active Washers</div>
+              <div class="value">7</div>
+              <div class="mini-map"></div>
+            </div>
+
+            <!-- Revenue Graph -->
+            <div class="duo">
+              <div class="head">
+                <h3 style="font-size: 16px">Revenue Graph</h3>
+                <div class="tabs">
+                  <button>Day</button>
+                  <button>Week</button>
+                  <button class="btnx">Month</button>
+                  <button>Omole</button>
+                </div>
+              </div>
+              <div class="chart"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bookings Management -->
+        <section class="panel">
+          <div class="bar">Bookings Management</div>
+          <div class="body">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Customer</th>
+                    <th>Car Type</th>
+                    <th>Service</th>
+                    <th>Location</th>
+                    <th>Washer</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+               
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Washer Management -->
+        <section class="panel">
+          <div class="bar">Washer Management</div>
+          <div class="body">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Profile</th>
+                    <th>Name</th>
+                    <th>Status</th>
+                    <th>Phone</th>
+                    <th>Rating</th>
+                    <th>Jobs Completed</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+       
+       <!-- Reports & Analytics cards -->
+        <section class="ra">
+          <!-- Analytics  -->
+          <div class="ra-card ra-analytics">
+            <h4>Analytics</h4>
+            <div class="ra-kpis">
+              <span class="pill">Total Orders: <strong id="raTotalOrders">—</strong></span>
+              <span class="pill">Customers: <strong id="raCustomers">—</strong></span>
+              <span class="pill">Revenue: <strong id="raRevenue">₦0</strong></span>
+              <span class="pill">Fulfillment Rate: <strong id="raFulfillment">0%</strong></span>
+            </div>
+            <div class="chart-wrap" style="margin:12px 0, ">
+          <canvas id="raChart" height="160"></canvas>
+        </div>
+
+
+            <!--  mini-cards beneath  -->
+            <div class="mini-cards">
+              <small>This Month</small>
+              <small><strong id="raCompletedThisMonth">—</strong> Jobs Completed</small>
+            </div>
+          </div>
+
+          <!-- Top Performing Washers -->
+          <div class="ra-card ra-top">
+            <h4>Top Performing Washers <small>(This Month)</small></h4>
+            <div class="rank" id="raTopWashers"><!-- JS renders --></div>
+          </div>
+
+          <!-- Most Requested Services -->
+          <div class="ra-card ra-req">
+            <h4>Most Requested Services</h4>
+            <div class="bars" id="raTopServices"><!-- JS renders --></div>
+          </div>
+        </section>
+
+
+
+ <!-- Services Section -->
+<section class="services">
+  <div class="bar">Services</div>
+
+
+
+
+      <!-- Service Menu Editor -->
+      <article class="svc-card editor">
+  <div class="bar">
+    <h3>Service Menu</h3>
+  </div>
+
+  <div class="editor-table">
+    <div class="thead tr">
+      <div class="th">#</div>
+      <div class="th">Service</div>
+      <div class="th">Price</div>
+      <div class="th">Washer's Name</div>
+      <div class="th">Status / Action</div>
+    </div>
+    <div class="tbody"><!-- JS renders rows here --></div>
+    <div class="tfoot"><a class="add" href="javascript:void(0)"></a></div>
+  </div>
+</article>
+
+      <section class="panel">
+  <div class="bar">Pending Washers</div>
+  <div class="body">
+    <div id="pendingWashers" class="table-wrap">
+      <!-- populated by JS -->
+      Loading...
+    </div>
+  </div>
+</section>
+
+
+    </div>
+  </div>
+</section>
+
+
+      </div>
+    </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>DripHaven</h4>
+        <div class="footer-socials">
+          <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-linkedin-in"></i>
+        </a>
+        <a href="https://www.twitter.com" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-x-twitter"></i>
+        </a>
+        </div>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <p><a href="#">About</a></p>
+        <p><a href="book-a-wash.html">Services</a></p>
+        <p><a href="index.html">Testimonials</a></p>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <p><a href="faq.html">FAQs</a></p>
+        <p><a href="#">Contact Us</a></p>
+        <p><a href="faq.html">Help Center</a></p>
+      </div>
+      <div>
+        <h4>Privacy</h4>
+        <p><a href="privacy.html">Privacy Policy</a></p>
+        <p><a href="privacy.html">Terms of Service</a></p>
+      </div>
+      <div>
+        <div class="footer-Contact">
+          <i class="fa-regular fa-envelope contact-mail"></i>
+          <p>driphaven@mail.io</p>
+        </div>
+        <p>+2341234567890</p>
+      </div>
+    </div>
+  </footer>
+
+
+
+    <script type="module" src="./js/global.js"></script>
+    <script type="module" src="./js/config.js"></script>
+    <script type="module" src="./js/admin-dashboard.js"></script>
+
+  </body>
+</html>

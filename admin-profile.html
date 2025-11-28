@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Profile | DripHaven</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/admin-profile.css" />
+
+  <script src="https://kit.fontawesome.com/a2e0f1c34b.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <!-- SITE TOP BAR (Dashboard nav) -->
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand">DripHaven</div>
+
+    <button id="hamburger" class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="" data-requires-auth data-href="admin-dashboard.html" id="navDashboard">Dashboard</a>
+      <a href="book-a-wash.html">Book a Wash</a>
+      <a href="tracking.html">Tracking</a>
+      <a href="" data-requires-auth data-href="admin-profile" id="navProfile">Profile</a>
+    </nav>
+
+    <div class="auth-buttons">
+      <button class="btn chip">Sign Up</button>
+      <button class="btn chip outline">Log In</button>
+    </div>
+  </div>
+</header>
+
+<!-- "My Profile"  -->
+<section class="page-strip">
+  <div class="container strip-inner">
+    <h1>My Profile</h1>
+
+    <div class="strip-user">
+      <img src="" alt="User avatar" class="avatar-img" />
+      <div class="strip-user-meta">
+        <div class="strip-user-name">Welcome, <b></b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- User type   -->
+<div class="user-type container">User Type: <b>ADMIN</b></div>
+
+<!-- PERSONAL INFO   -->
+<section class="card card--pi container">
+  <h3 class="card-title">Personal Info</h3>
+
+  <div class="pi-grid">
+    <div class="pi-photo">
+      <img src="" alt="User avatar" class="avatar-img" />
+      <button id="upload-btn" class="btn primary" style="margin: 30px;">Add photo</button>
+      <button id="remove-photo-btn" class="btn primary" style="margin: 30px;">Remove photo</button>
+    </div>
+
+    <form class="pi-form" action="#" method="post">
+      <label class="fg">
+        <span>Full Name</span>
+        <input type="text" value="Jeff Akin" />
+      </label>
+
+      <label class="fg">
+        <span>E-mail address</span>
+        <input type="email" value="jeffakin@gmail.com" />
+      </label>
+
+      <label class="fg">
+        <span>Phone number</span>
+        <input type="text" value="+2345621119031" />
+      </label>
+
+      <label class="fg">
+        <span>Address</span>
+        <input type="text" value="02, Ikorodu road, Sango, Lagos." />
+      </label>
+
+      <label class="fg">
+        <span>Bank Details</span>
+        <input type="text" value="GTBank 0000212334" />
+      </label>
+
+      <!-- action buttons  -->
+      <div class="pi-actions">
+        <button type="button" class="btn btn primary">Edit</button>
+        <button type="submit" class="btn btn primary">Save</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+
+    <!-- ID Verification -->
+    <section class="card card--plain">
+  <div class="card-head">
+    <h3>ID Verification</h3>
+    <div class="status">Status: <b class="pending">Pending</b></div>
+  </div>
+  <div class="card-body">
+    <div class="form-row">
+      <div class="field">
+        <label>Means of Identification</label>
+        <div class="id-row">
+          <div class="radio-set">
+            <label><input type="radio" name="idtype" checked /> NIN</label>
+            <label><input type="radio" name="idtype" /> Driver’s license</label>
+          </div>
+          <button class="upload-btn btn btn primary ">Upload</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+    
+<!-- Preferences -->
+<section class="card">
+  <div class="card-head">
+    <h3>Preferences</h3>
+    
+  </div>
+
+  <div class="card-body prefs-grid">
+    <!-- Receive alerts for -->
+    <div class="prefs-group">
+      <h4>Receive alerts for:</h4>
+      <div class="alerts-grid">
+        <label><input type="checkbox" /> New booking requests</label>
+        <label><input type="checkbox" /> Washer Job completions</label>
+        <label><input type="checkbox" /> Payment errors</label>
+        <label><input type="checkbox" /> User feedback</label>
+      </div>
+    </div>
+
+    <!-- Notification methods  -->
+    <div class="prefs-group">
+      <h4>Notification methods:</h4>
+      <div class="checks">
+        <label><input type="checkbox" /> Email</label>
+        <label><input type="checkbox" /> SMS</label>
+        <label><input type="checkbox" /> In-app</label>
+      </div>
+    </div>
+
+    <!-- Dashboard Overview -->
+    <div class="prefs-group">
+      <h4>Dashboard Overview:</h4>
+      <p class="subtle">Add/Remove features that appear on your dashboard</p>
+      <div class="switches">
+        <label class="switch-pill"><input type="checkbox" checked /> Fleet Overview</label>
+        <label class="switch-pill"><input type="checkbox" /> Analytics</label>
+        <label class="switch-pill"><input type="checkbox" /> Job Queue</label>
+        <label class="switch-pill"><input type="checkbox" /> Washer Performance</label>
+      </div>
+    </div>
+      <button class=" btn primary">Save</button>
+  </div>
+</section>
+
+
+    <!-- Change Password -->
+    <section class="card">
+  <h3>Change Password</h3>
+  <div class="cp-grid">
+    <input type="password" id="curPwd" placeholder="Current Password" />
+    <input type="password" id="newPwd2" placeholder="New Password" />
+    <input type="password" id="newPwd1" placeholder="Confirm New Password" />
+    <button id="pwdSubmit" class="btn btn primary">Submit</button>
+  </div>
+</section>
+
+
+    <div class="logout-row">
+      <button class="btn btn primary" id="logoutBtn">Log Out</button>
+    </div>
+  </main>
+
+    <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>DripHaven</h4>
+        <div class="footer-socials">
+          <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-linkedin-in"></i>
+        </a>
+        <a href="https://www.twitter.com" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-x-twitter"></i>
+        </a>
+        </div>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <p><a href="#">About</a></p>
+        <p><a href="book-a-wash.html">Services</a></p>
+        <p><a href="index.html">Testimonials</a></p>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <p><a href="faq.html">FAQs</a></p>
+        <p><a href="#">Contact Us</a></p>
+        <p><a href="faq.html">Help Center</a></p>
+      </div>
+      <div>
+        <h4>Privacy</h4>
+        <p><a href="privacy.html">Privacy Policy</a></p>
+        <p><a href="privacy.html">Terms of Service</a></p>
+      </div>
+      <div>
+        <div class="footer-Contact">
+          <i class="fa-regular fa-envelope contact-mail"></i>
+          <p>driphaven@mail.io</p>
+        </div>
+        <p>+2341234567890</p>
+      </div>
+    </div>
+  </footer>
+
+
+
+  <script type="module" src="js/global.js"></script>
+  <script type="module" src="js/config.js"></script>
+  <script type="module" src="js/admin-profile.js"></script>
+
+</body>
+</html>
